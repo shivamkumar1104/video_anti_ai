@@ -2,8 +2,6 @@
 
 An agent-driven short-form video production pipeline for creating high-retention, `1080×1920` (9:16) vertical videos using **Edge TTS**, **OpenAI Whisper**, **HyperFrames** (HTML/CSS/GSAP), and **FFmpeg**.
 
----
-
 ## Overview
 
 `video_anti_ai` pairs a strict visual design system ([`DESIGN.md`](DESIGN.md)) and pacing specification ([`FRAME.md`](FRAME.md)) with modular AI agent skills and rules in [`.agent/`](.agent/). Every video follows a deterministic, code-first workflow—from script-to-speech synthesis and word-level timestamp extraction to GSAP-driven motion graphics and final muxing.
@@ -47,9 +45,6 @@ video_anti_ai/
 ├── DESIGN.md                        # Color, typography, and safe-zone spec
 ├── FRAME.md                         # Pacing, GSAP curves, and caption spec
 └── README.md
-```
-
----
 
 ## Prerequisites
 
@@ -61,7 +56,6 @@ Ensure the following tools are installed and available on your `PATH`:
   - [`openai-whisper`](https://github.com/openai/whisper) (`pip install openai-whisper`)
 - **FFmpeg & FFprobe** (for media inspection, trimming, and final muxing)
 
----
 
 ## Production Pipeline
 
