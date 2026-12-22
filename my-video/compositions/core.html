@@ -1,0 +1,282 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+
+    .core-stage {
+      position: absolute;
+      inset: 240px 108px 680px 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 20px;
+    }
+
+    .core-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .core-kicker {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #00f0ff;
+    }
+
+    .core-step-counter {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pipeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      position: relative;
+      background: #121216;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0.35;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .step-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .step-title {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .step-badge {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .step-desc {
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #94a3b8;
+    }
+
+    .tool-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .tool-chip {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: #00f0ff;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 28px;
+      font-weight: 600;
+      opacity: 0;
+    }
+
+    .connector {
+      width: 2px;
+      height: 14px;
+      margin: -6px auto;
+      background: rgba(255, 255, 255, 0.14);
+    }
+  </style>
+
+  <div id="root" data-composition-id="core" data-start="0" data-duration="12.35">
+    <div id="core-stage" class="core-stage">
+      <div class="core-header">
+        <span class="core-kicker">Agent Loop</span>
+        <span id="core-counter" class="core-step-counter">01 → 04</span>
+      </div>
+
+      <div class="pipeline-list">
+        <div id="card-prompt" class="step-card">
+          <div class="step-top">
+            <div class="step-left">
+              <div id="num-prompt" class="step-num">01</div>
+              <div class="step-title">Prompt</div>
+            </div>
+            <div id="badge-prompt" class="step-badge">Input</div>
+          </div>
+          <div class="step-desc">You give the goal — not just a chat question.</div>
+        </div>
+
+        <div class="connector"></div>
+
+        <div id="card-plan" class="step-card">
+          <div class="step-top">
+            <div class="step-left">
+              <div id="num-plan" class="step-num">02</div>
+              <div class="step-title">Plan</div>
+            </div>
+            <div id="badge-plan" class="step-badge">Reason</div>
+          </div>
+          <div class="step-desc">Breaks the goal into concrete steps before acting.</div>
+        </div>
+
+        <div class="connector"></div>
+
+        <div id="card-tool" class="step-card">
+          <div class="step-top">
+            <div class="step-left">
+              <div id="num-tool" class="step-num">03</div>
+              <div class="step-title">Tool Call</div>
+            </div>
+            <div id="badge-tool" class="step-badge">Execute</div>
+          </div>
+          <div class="step-desc">Takes real actions outside the model:</div>
+          <div class="tool-chips">
+            <span id="chip-web" class="tool-chip">search_web()</span>
+            <span id="chip-code" class="tool-chip">run_code()</span>
+            <span id="chip-files" class="tool-chip">edit_files()</span>
+          </div>
+        </div>
+
+        <div class="connector"></div>
+
+        <div id="card-result" class="step-card">
+          <div class="step-top">
+            <div class="step-left">
+              <div id="num-result" class="step-num">04</div>
+              <div class="step-title">Result</div>
+            </div>
+            <div id="badge-result" class="step-badge">Verify</div>
+          </div>
+          <div class="step-desc">Checks the output and finishes the job.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Local time 0.00 = Global 2.85s
+    // Prompt: ~3.72s global -> 0.87s local
+    // Plan: ~7.12s global -> 4.27s local
+    // Tool Call: ~8.76s global -> 5.91s local (chips at 9.20s -> 6.35s, 10.38s -> 7.53s, 11.32s -> 8.47s)
+    // Result: ~13.58s global -> 10.73s local
+
+    gsap.set("#core-stage", { autoAlpha: 0, y: 24 });
+    gsap.set(["#card-prompt", "#card-plan", "#card-tool", "#card-result"], { scale: 0.96 });
+    gsap.set(["#chip-web", "#chip-code", "#chip-files"], { autoAlpha: 0, y: 12, scale: 0.9 });
+
+    function lightUp(card, num, badge, at) {
+      tl.to(card, {
+        opacity: 1,
+        scale: 1,
+        borderColor: "rgba(0, 240, 255, 0.75)",
+        boxShadow: "0 0 32px rgba(0, 240, 255, 0.16)",
+        duration: 0.26,
+        ease: "back.out(1.7)"
+      }, at)
+      .to(num, {
+        backgroundColor: "rgba(0, 240, 255, 0.15)",
+        borderColor: "rgba(0, 240, 255, 0.6)",
+        color: "#00f0ff",
+        duration: 0.2
+      }, at)
+      .to(badge, {
+        backgroundColor: "rgba(0, 240, 255, 0.12)",
+        borderColor: "rgba(0, 240, 255, 0.45)",
+        color: "#00f0ff",
+        duration: 0.2
+      }, at);
+    }
+
+    function dimCard(card, at) {
+      tl.to(card, {
+        opacity: 0.55,
+        scale: 0.98,
+        borderColor: "rgba(255, 255, 255, 0.10)",
+        boxShadow: "none",
+        duration: 0.22,
+        ease: "power2.out"
+      }, at);
+    }
+
+    // Enter stage
+    tl.to("#core-stage", { autoAlpha: 1, y: 0, duration: 0.26, ease: "power4.out" }, 0.0);
+
+    // Step 1: Prompt
+    lightUp("#card-prompt", "#num-prompt", "#badge-prompt", 0.75);
+
+    // Step 2: Plan
+    dimCard("#card-prompt", 3.90);
+    lightUp("#card-plan", "#num-plan", "#badge-plan", 4.00);
+
+    // Step 3: Tool Call + 3 live tool chips
+    dimCard("#card-plan", 5.75);
+    lightUp("#card-tool", "#num-tool", "#badge-tool", 5.85);
+    tl.to("#chip-web", { autoAlpha: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(1.7)" }, 6.35)
+      .to("#chip-code", { autoAlpha: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(1.7)" }, 7.50)
+      .to("#chip-files", { autoAlpha: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(1.7)" }, 8.45);
+
+    // Step 4: Result
+    dimCard("#card-tool", 10.40);
+    lightUp("#card-result", "#num-result", "#badge-result", 10.50);
+
+    // Exit stage cleanly before 12.35s
+    tl.to("#core-stage", { autoAlpha: 0, y: -24, duration: 0.18, ease: "power3.in" }, 12.14);
+
+    window.__timelines["core"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,97 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+
+    .hook-stage {
+      position: absolute;
+      inset: 220px 108px 680px 108px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 36px;
+    }
+
+    .hook-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: #00f0ff;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hook-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #00f0ff;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+    }
+
+    .hook-line-1 {
+      font-size: 86px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #94a3b8;
+    }
+
+    .hook-line-2 {
+      font-size: 112px;
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+    }
+
+    .hook-do {
+      color: #00f0ff;
+      text-shadow: 0 0 36px rgba(0, 240, 255, 0.35);
+    }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-start="0" data-duration="2.85">
+    <div id="hook-stage" class="hook-stage">
+      <div id="hook-pill" class="hook-pill">
+        <span class="hook-dot"></span>
+        <span>AI Agents Explained</span>
+      </div>
+      <div id="hook-line-1" class="hook-line-1">Chatbots talk.</div>
+      <div id="hook-line-2" class="hook-line-2">AI Agents <span class="hook-do">DO.</span></div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set("#hook-pill", { autoAlpha: 0, y: 18, scale: 0.92 });
+    gsap.set("#hook-line-1", { autoAlpha: 0, y: 28, scale: 0.94 });
+    gsap.set("#hook-line-2", { autoAlpha: 0, y: 34, scale: 0.82 });
+
+    // Frame 0 immediate hook
+    tl.to("#hook-pill", { autoAlpha: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(1.7)" }, 0.0)
+      .to("#hook-line-1", { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(1.7)" }, 0.06)
+      // "AI Agents DO." lands at 1.40s with fast zoom-in
+      .to("#hook-line-2", { autoAlpha: 1, y: 0, scale: 1.06, duration: 0.28, ease: "back.out(1.9)" }, 1.35)
+      .to("#hook-stage", { scale: 1.12, duration: 1.2, ease: "power2.out" }, 1.40)
+      // Fast exit before 2.85s
+      .to("#hook-stage", { autoAlpha: 0, y: -24, duration: 0.16, ease: "power3.in" }, 2.66);
+
+    window.__timelines["hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

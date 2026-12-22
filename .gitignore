@@ -1,0 +1,12 @@
+output/
+raw videos/
+export/
+*.mp4
+*.mp3
+*.wav
+*.vtt
+*.srt
+node_modules/
+.hyperframes/
+.DS_Store
+Thumbs.db

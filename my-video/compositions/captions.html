@@ -1,0 +1,114 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: visible;
+    }
+
+    .caption-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 690px;
+      padding: 0 108px;
+      text-align: center;
+      overflow: visible;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .caption-pill {
+      display: inline-block;
+      padding: 16px 28px;
+      border-radius: 18px;
+      background: rgba(9, 9, 11, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      overflow: visible;
+    }
+
+    .cap-word {
+      display: inline-block;
+      margin: 0 8px;
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-start="0" data-duration="20"></div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const root = document.getElementById("root");
+
+    // Word-level chunks from Whisper (output/voiceover.json)
+    const groups = [
+      { id: "g0", words: [{ t: "Chatbots", s: 0.1, e: 0.62 }, { t: "talk.", s: 0.62, e: 0.84 }] },
+      { id: "g1", words: [{ t: "AI", s: 1.4, e: 1.62 }, { t: "Agents", s: 1.62, e: 2.04 }, { t: "DO.", s: 2.04, e: 2.36 }] },
+      { id: "g2", words: [{ t: "When", s: 2.9, e: 2.98 }, { t: "you", s: 2.98, e: 3.08 }, { t: "give", s: 3.08, e: 3.22 }] },
+      { id: "g3", words: [{ t: "an", s: 3.22, e: 3.36 }, { t: "agent", s: 3.36, e: 3.58 }, { t: "a", s: 3.58, e: 3.72 }, { t: "prompt,", s: 3.72, e: 3.96 }] },
+      { id: "g4", words: [{ t: "it", s: 4.34, e: 4.42 }, { t: "doesn't", s: 4.42, e: 4.7 }, { t: "just", s: 4.7, e: 4.84 }] },
+      { id: "g5", words: [{ t: "guess", s: 4.84, e: 5.04 }, { t: "a", s: 5.04, e: 5.18 }, { t: "reply.", s: 5.18, e: 5.52 }] },
+      { id: "g6", words: [{ t: "First,", s: 6.02, e: 6.32 }, { t: "it", s: 6.64, e: 6.76 }, { t: "builds", s: 6.76, e: 6.98 }, { t: "a", s: 6.98, e: 7.12 }, { t: "plan.", s: 7.12, e: 7.44 }] },
+      { id: "g7", words: [{ t: "Next,", s: 7.9, e: 8.22 }, { t: "it", s: 8.4, e: 8.48 }, { t: "makes", s: 8.48, e: 8.62 }] },
+      { id: "g8", words: [{ t: "a", s: 8.62, e: 8.76 }, { t: "tool", s: 8.76, e: 8.96 }, { t: "call—", s: 8.96, e: 9.2 }] },
+      { id: "g9", words: [{ t: "searching", s: 9.2, e: 9.68 }, { t: "the", s: 9.68, e: 9.86 }, { t: "web,", s: 9.86, e: 10.12 }] },
+      { id: "g10", words: [{ t: "running", s: 10.38, e: 10.58 }, { t: "code,", s: 10.58, e: 10.9 }] },
+      { id: "g11", words: [{ t: "or", s: 11.12, e: 11.32 }, { t: "editing", s: 11.32, e: 11.54 }, { t: "files.", s: 11.54, e: 11.94 }] },
+      { id: "g12", words: [{ t: "Finally,", s: 12.44, e: 12.88 }, { t: "it", s: 13.1, e: 13.2 }, { t: "checks", s: 13.2, e: 13.4 }] },
+      { id: "g13", words: [{ t: "the", s: 13.4, e: 13.58 }, { t: "result", s: 13.58, e: 13.84 }] },
+      { id: "g14", words: [{ t: "and", s: 13.84, e: 14.12 }, { t: "finishes", s: 14.12, e: 14.48 }, { t: "the", s: 14.48, e: 14.7 }, { t: "job.", s: 14.7, e: 14.96 }] },
+      { id: "g15", words: [{ t: "Stop", s: 15.56, e: 15.74 }, { t: "just", s: 15.74, e: 15.96 }, { t: "chatting.", s: 15.96, e: 16.28 }] },
+      { id: "g16", words: [{ t: "Follow", s: 16.82, e: 17.04 }, { t: "for", s: 17.04, e: 17.3 }, { t: "more", s: 17.3, e: 17.46 }, { t: "AI", s: 17.46, e: 17.72 }, { t: "builds.", s: 17.72, e: 18.06 }] }
+    ];
+
+    groups.forEach((g, idx) => {
+      const start = g.words[0].s;
+      const nextStart = idx < groups.length - 1 ? groups[idx + 1].words[0].s : 18.55;
+      const end = Math.min(g.words[g.words.length - 1].e + 0.16, nextStart - 0.02);
+
+      const groupEl = document.createElement("div");
+      groupEl.id = g.id;
+      groupEl.className = "caption-group";
+
+      const pillEl = document.createElement("div");
+      pillEl.className = "caption-pill";
+
+      const wordEls = g.words.map((w) => {
+        const span = document.createElement("span");
+        span.className = "cap-word";
+        span.textContent = w.t;
+        pillEl.appendChild(span);
+        return { el: span, w };
+      });
+
+      groupEl.appendChild(pillEl);
+      root.appendChild(groupEl);
+
+      // Group entrance
+      tl.set(groupEl, { visibility: "visible", y: 12, scale: 0.94 }, start)
+        .to(groupEl, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: "power3.out" }, start);
+
+      // Word-by-word electric cyan pop
+      wordEls.forEach(({ el, w }) => {
+        const popDur = Math.min(0.12, Math.max(0.06, w.e - w.s));
+        tl.to(el, { color: "#00f0ff", scale: 1.12, duration: popDur * 0.6, ease: "back.out(2)" }, w.s)
+          .to(el, { color: "#ffffff", scale: 1.0, duration: popDur * 0.6, ease: "power2.out" }, w.e);
+      });
+
+      // Hard kill at group end
+      tl.to(groupEl, { opacity: 0, duration: 0.12, ease: "power2.in" }, Math.max(start + 0.05, end - 0.12))
+        .set(groupEl, { opacity: 0, visibility: "hidden" }, end);
+    });
+
+    window.__timelines["captions"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,137 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+
+    .outro-stage {
+      position: absolute;
+      inset: 220px 108px 680px 108px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      text-align: center;
+    }
+
+    .summary-card {
+      width: 100%;
+      background: #121216;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .summary-eyebrow {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .summary-title {
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .summary-title span {
+      color: #00f0ff;
+    }
+
+    .loop-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    .loop-node {
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .loop-node.accent {
+      background: rgba(0, 240, 255, 0.12);
+      border-color: rgba(0, 240, 255, 0.45);
+      color: #00f0ff;
+    }
+
+    .loop-arrow {
+      font-size: 26px;
+      font-weight: 700;
+      color: #00f0ff;
+    }
+
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 34px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.5);
+      color: #00f0ff;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 0 32px rgba(0, 240, 255, 0.2);
+    }
+  </style>
+
+  <div id="root" data-composition-id="outro" data-start="0" data-duration="4.8">
+    <div id="outro-stage" class="outro-stage">
+      <div id="summary-card" class="summary-card">
+        <div class="summary-eyebrow">The Takeaway</div>
+        <div class="summary-title">Stop just chatting.<br />Let agents <span>execute</span>.</div>
+        <div class="loop-row">
+          <span class="loop-node">Prompt</span>
+          <span class="loop-arrow">→</span>
+          <span class="loop-node">Plan</span>
+          <span class="loop-arrow">→</span>
+          <span class="loop-node accent">Tool Call</span>
+          <span class="loop-arrow">→</span>
+          <span class="loop-node">Result</span>
+        </div>
+      </div>
+
+      <div id="cta-pill" class="cta-pill">Follow for more AI builds.</div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set("#summary-card", { autoAlpha: 0, y: 28, scale: 0.94 });
+    gsap.set("#cta-pill", { autoAlpha: 0, y: 22, scale: 0.9 });
+
+    // Local 0.00 = Global 15.20s
+    // "Follow for more AI builds." starts at 16.82s global -> 1.62s local
+    tl.to("#summary-card", { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.7)" }, 0.05)
+      .to("#cta-pill", { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(1.8)" }, 1.55)
+      .to("#cta-pill", { scale: 1.05, duration: 0.2, ease: "power2.out" }, 2.30)
+      .to("#cta-pill", { scale: 1.0, duration: 0.2, ease: "power2.inOut" }, 2.50);
+
+    window.__timelines["outro"] = tl;
+    tl.seek(0);
+  </script>
+</template>
